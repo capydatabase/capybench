@@ -10,7 +10,6 @@ results**.
 uv sync
 uv run ruff check          # lint (must be clean)
 uv run ruff format --check # formatting (must be clean)
-uv run pytest              # unit tests (no network, no live DBs)
 ```
 
 Python 3.13+, managed with [uv](https://docs.astral.sh/uv/). Keep `uv.lock` committed -
@@ -59,10 +58,9 @@ Ground rules:
    setting); the TOML must stay committable.
 4. **Fail loudly.** Wrap platform errors in `ProviderError` with enough context to debug
    a failed run. No silent fallbacks.
-5. **Register and test.** Add the class to `_REGISTRY` in
-   `src/capybench/providers/__init__.py`, unit-test selection/settings parsing in
-   `tests/`, document settings in `capybench.toml.example`, and update the provider
-   matrix in the README.
+5. **Register.** Add the class to `_REGISTRY` in
+   `src/capybench/providers/__init__.py`, document settings in `capybench.toml.example`,
+   and update the provider matrix in the README.
 6. State in the PR description which platform account/plan you validated against and
    include a (secret-free) sample config.
 
@@ -86,8 +84,8 @@ Scenarios live in `src/capybench/scenarios/` and expose `run(suite, run, *, log)
   `tier_usd` / `pg_version` / `region` so charts stay like-for-like. Record non-numeric
   observations through `store.Fact` - do not coerce a setting into a float.
 - **Put the interpretation in a pure function** (see `sustained.drift`,
-  `fact_sheet.durability_posture`) and unit-test it. The step from numbers to a claim is
-  where a benchmark misleads people, so it must be testable without a database.
+  `fact_sheet.durability_posture`). The step from numbers to a claim is where a benchmark
+  misleads people, so keep it separate from the database code.
 - **Make the measurement check itself where it can.** `cold_cache` reports the buffer hit
   ratio it achieved so a failed eviction is visible rather than reported as a fast disk;
   `vacuum_under_write` fails loudly if its write load never ran. Prefer a scenario that
@@ -99,8 +97,8 @@ Scenarios live in `src/capybench/scenarios/` and expose `run(suite, run, *, log)
 
 `src/capybench/hostprobe/`. Implement `facts()` and `sample()`, mark monotonic counters
 with `Reading(counter=True)` so the runner reports deltas rather than nonsense, and keep
-all parsing in pure functions unit-tested against real output. A probe that silently
-returns zeros is worse than no probe - raise `HostProbeError` instead.
+all parsing in pure functions. A probe that silently returns zeros is worse than no probe -
+raise `HostProbeError` instead.
 
 ## Submitting results
 

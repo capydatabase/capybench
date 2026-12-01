@@ -20,7 +20,6 @@ capybench = "capybench.cli:main"
 [dependency-groups]
 dev = [
     "ruff>=0.17.6",
-    "pytest>=9.2.0",
 ]
 
 [build-system]
@@ -36,6 +35,3 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]

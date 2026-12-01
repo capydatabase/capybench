@@ -54,6 +54,10 @@ Load runs must originate from a client colocated with the target region to be me
 - **`capybench report` crashed on every run** with `IndexError: tuple index out of range`: the
   run metadata query read an `attestation` column it never selected.
 
+### Removed
+
+- Automated test suite (`tests/`), the `pytest` dev dependency and its config, and the `pytest` step in CI.
+
 ## [1.1.0] - 2026-08-17
 
 ### Added

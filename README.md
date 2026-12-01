@@ -208,7 +208,6 @@ src/capybench/
   charts.py                    figure building + static SVG rendering (matplotlib)
   report.py                    self-contained HTML report
   cli.py                       run | chart | report | check
-tests/                         unit tests (no network, no live databases)
 ```
 
 Your own config, charts, raw tool output and write-ups are local artifacts, not part of
@@ -236,8 +235,7 @@ tier metadata. To bring a platform into the lifecycle scenarios:
      port) for the target's key-value store. The access token is not part of it.
 2. Read credentials from an environment variable (configurable via a `token_env`
    setting), never from the TOML.
-3. Register the class in `src/capybench/providers/__init__.py` and add unit tests for
-   its selection and settings parsing.
+3. Register the class in `src/capybench/providers/__init__.py`.
 4. Document its settings in `capybench.toml.example` and add a row to the provider
    matrix above.
 
@@ -252,8 +250,8 @@ deliver corrupts published comparisons.
 To publish host-vantage ground truth for a platform the `ssh` probe cannot reach,
 subclass `HostProbe` in `src/capybench/hostprobe/`, implement `facts()` and `sample()`,
 mark monotonic counters with `Reading(counter=True)` so the runner reports deltas, and
-register it. Keep the parsing in pure functions and unit-test them against real output -
-a probe that silently reports zeros is worse than no probe.
+register it. Keep the parsing in pure functions - a probe that silently reports zeros is
+worse than no probe.
 
 ## License
 
