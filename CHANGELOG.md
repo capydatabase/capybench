@@ -8,6 +8,8 @@ Load runs must originate from a client colocated with the target region to be me
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
 ### Added
 
 - `kv_latency` scenario: PING / SET / GET round trips on a warm connection, plus fresh
